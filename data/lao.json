@@ -1,17 +1,41 @@
 {
- "generatedAt": "2026-12-02T11:32:59Z",
+ "generatedAt": "2026-12-08T02:58:47Z",
  "draws": {
   "lao_pattana": {
-   "date": "2026-12-01",
-   "num4": "1737",
-   "top3": "737",
-   "top2": "37",
-   "animal": "ตัวนิ่ม",
+   "date": "2026-12-07",
+   "num4": "5683",
+   "top3": "683",
+   "top2": "83",
+   "animal": null,
    "verified": true
   }
  },
  "history": {
   "lao_pattana": [
+   {
+    "date": "2026-12-07",
+    "num4": "5683",
+    "top3": "683",
+    "top2": "83",
+    "animal": null,
+    "verified": true
+   },
+   {
+    "date": "2026-12-04",
+    "num4": "0354",
+    "top3": "354",
+    "top2": "54",
+    "animal": null,
+    "verified": true
+   },
+   {
+    "date": "2026-12-03",
+    "num4": "2972",
+    "top3": "972",
+    "top2": "72",
+    "animal": null,
+    "verified": true
+   },
    {
     "date": "2026-12-01",
     "num4": "1737",
@@ -306,30 +330,6 @@
     "top3": "592",
     "top2": "92",
     "animal": "ม้า",
-    "verified": true
-   },
-   {
-    "date": "2026-10-09",
-    "num4": "5647",
-    "top3": "647",
-    "top2": "47",
-    "animal": "หมู",
-    "verified": true
-   },
-   {
-    "date": "2026-10-08",
-    "num4": "6998",
-    "top3": "998",
-    "top2": "98",
-    "animal": "แมวป่า",
-    "verified": true
-   },
-   {
-    "date": "2026-10-07",
-    "num4": "0090",
-    "top3": "090",
-    "top2": "90",
-    "animal": "นาก",
     "verified": true
    }
   ]
