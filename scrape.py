@@ -120,7 +120,49 @@ def _node_to_draw(apollo, node):
     }
 
 
+KAPOOK_URL = "https://lottery.kapook.com/laolottery"
+_TH_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+              "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
+
+
+def scrape_kapook():
+    """Fallback source. Sanook's laolotto page started serving a JS bot
+    challenge to datacenter IPs on 2026-12-02 (GitHub + Hetzner both blocked).
+    Kapook lists each draw as "ตรวจหวยลาว [งวดประจำวันที่] 7 ธันวาคม 2569"
+    followed by the 6-digit number; num4/top3/top2 are its tails (matches
+    Sanook's last4Prize/last3Prize1/last3Prize2). Kapook has no animal."""
+    import html as _html
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", "", _fetch(KAPOOK_URL), flags=re.S)
+    t = _html.unescape(re.sub(r"<[^>]+>", "\n", t))
+    months = "|".join(_TH_MONTHS)
+    draws, seen = [], set()
+    for m in re.finditer(rf"ตรวจหวยลาว(?:\s*งวดประจำวันที่)?\s*(\d{{1,2}})\s*({months})\s*(\d{{4}})((?:(?!ตรวจหวยลาว).){{0,3000}}?)\b(\d{{6}})\b", t, re.S):
+        dd, mon, be, _, six = m.groups()
+        try:
+            iso = datetime(int(be) - 543, _TH_MONTHS.index(mon) + 1, int(dd)).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+        if iso in seen:
+            continue
+        seen.add(iso)
+        draws.append({"date": iso, "num4": six[-4:], "top3": six[-3:], "top2": six[-2:],
+                      "animal": None, "verified": True})
+    if not draws:
+        raise RuntimeError("no Lao draws parsed from kapook")
+    draws.sort(key=lambda d: d["date"], reverse=True)
+    return draws
+
+
 def scrape():
+    """Sanook first (has the animal); Kapook if Sanook is blocked/broken."""
+    try:
+        return scrape_sanook()
+    except Exception as e:
+        print(f"[lao] sanook failed ({e}); trying kapook", file=sys.stderr)
+        return scrape_kapook()
+
+
+def scrape_sanook():
     """Return draws newest-first (the latest + the laoLottoes list), deduped."""
     apollo = _next_data(_fetch(URL))["props"]["serverState"]["apollo"]["data"]
 
@@ -172,6 +214,9 @@ def _merge_history(fresh, existing):
     for d in existing:
         by_date[d["date"]] = d
     for d in fresh:  # fresh overwrites — re-scrapes may correct a value
+        prev = by_date.get(d["date"])
+        if prev and not d.get("animal") and prev.get("animal") and prev["num4"] == d["num4"]:
+            d = {**d, "animal": prev["animal"]}  # kapook has no animal; keep sanook's
         by_date[d["date"]] = d
     merged = sorted(by_date.values(), key=lambda d: d["date"], reverse=True)
     return merged[:HISTORY_LIMIT]
