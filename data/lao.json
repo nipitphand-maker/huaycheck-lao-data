@@ -1,17 +1,25 @@
 {
- "generatedAt": "2026-12-25T19:10:28Z",
+ "generatedAt": "2026-12-28T13:36:05Z",
  "draws": {
   "lao_pattana": {
-   "date": "2026-12-25",
-   "num4": "4992",
-   "top3": "992",
-   "top2": "92",
+   "date": "2026-12-28",
+   "num4": "3454",
+   "top3": "454",
+   "top2": "54",
    "animal": null,
    "verified": true
   }
  },
  "history": {
   "lao_pattana": [
+   {
+    "date": "2026-12-28",
+    "num4": "3454",
+    "top3": "454",
+    "top2": "54",
+    "animal": null,
+    "verified": true
+   },
    {
     "date": "2026-12-25",
     "num4": "4992",
@@ -322,14 +330,6 @@
     "top3": "155",
     "top2": "55",
     "animal": "หนู",
-    "verified": true
-   },
-   {
-    "date": "2026-10-30",
-    "num4": "3206",
-    "top3": "206",
-    "top2": "06",
-    "animal": "เสือ",
     "verified": true
    }
   ]
